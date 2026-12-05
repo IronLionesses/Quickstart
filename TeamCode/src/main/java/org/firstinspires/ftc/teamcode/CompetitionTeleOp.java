@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.pedropathing.controllers.PIDController;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.qualcomm.hardware.lynx.LynxModule;
@@ -9,14 +10,16 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Blocker;
+import org.firstinspires.ftc.teamcode.subsystems.Flower;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Transfer;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 import java.util.List;
 
 @Configurable
 @TeleOp(
-        name = "1. Competition TeleOp",
+        name = "CompetitionTeleop1",
         group = "TeleOp"
 )
 public class CompetitionTeleOp extends LinearOpMode {
@@ -29,7 +32,24 @@ public class CompetitionTeleOp extends LinearOpMode {
 
     private Shooter shooter;
     private Intake intake;
+    private Transfer transfer;
     private Blocker blocker;
+    private Flower flower;
+    private boolean flowerUpDown;
+    private boolean previousFlowerTrigger;
+
+    // harrison's stuff
+    private double intendedHeading = 0;
+
+    @Configurable
+    public static class HeadinCorrection {
+        public static double p = 0.0;
+        public static double i = 0.0;
+        public static double d = 0.0;
+        public static double thresh = 0.0;
+    }
+
+    PIDController pedro;
 
     private List<LynxModule> hubs;
 
@@ -59,7 +79,7 @@ public class CompetitionTeleOp extends LinearOpMode {
                 clearBulkCache();
 
                 boolean fire =
-                        gamepad1.right_trigger >0.5;
+                        gamepad1.right_trigger > 0.5;
 
                 boolean intakeRequested =
                         gamepad1.right_bumper;
@@ -72,6 +92,20 @@ public class CompetitionTeleOp extends LinearOpMode {
 
                 boolean shooterOffRequested =
                         gamepad1.circle;
+
+                // Toggle the flower only once each time the left trigger is pressed.
+                // The trigger must be released before it can toggle again.
+                // Use slightly different press/release thresholds to avoid input chatter.
+                boolean flowerTriggerPressed = previousFlowerTrigger
+                        ? gamepad1.left_trigger > 0.4
+                        : gamepad1.left_trigger > 0.6;
+
+                if (flowerTriggerPressed && !previousFlowerTrigger) {
+                    flowerUpDown = !flowerUpDown;
+                    updateFlower(flowerUpDown);
+                }
+
+                previousFlowerTrigger = flowerTriggerPressed;
 
                 updateDrive();
 
@@ -92,6 +126,8 @@ public class CompetitionTeleOp extends LinearOpMode {
                 // Intake only applies motor power in update(),
                 // so this must run every loop.
                 intake.update();
+                transfer.update();
+
 
                 updateTelemetry(fire);
             }
@@ -110,9 +146,18 @@ public class CompetitionTeleOp extends LinearOpMode {
 
         follower = Constants.create(hardwareMap);
 
+        this.intendedHeading = follower.pose().heading();
+        this.pedro = new PIDController(
+                HeadinCorrection.p,
+                HeadinCorrection.i,
+                HeadinCorrection.d
+        );
+
         shooter = new Shooter(hardwareMap);
         intake = new Intake(hardwareMap);
+        transfer = new Transfer(hardwareMap);
         blocker = new Blocker(hardwareMap);
+        flower = new Flower(hardwareMap);
 
         hubs = hardwareMap.getAll(
                 LynxModule.class
@@ -128,9 +173,12 @@ public class CompetitionTeleOp extends LinearOpMode {
         shooter.shooterOff();
 
         intake.offMode();
+        transfer.offMode();
         intake.update();
+        transfer.update();
 
         blocker.closeBlocker();
+        flower.up();
     }
 
     // =========================================================
@@ -147,7 +195,7 @@ public class CompetitionTeleOp extends LinearOpMode {
         telemetry.addLine("Right Trigger: Fire");
         telemetry.addLine("Right Bumper: Intake");
         telemetry.addLine("Left Bumper: Reverse Intake");
-
+        telemetry.addLine("Left Trigger: Flower");
         telemetry.addLine();
 
         telemetry.addData(
@@ -169,6 +217,8 @@ public class CompetitionTeleOp extends LinearOpMode {
                 Shooter.MOTOR_TO_WHEEL_RATIO
         );
 
+        telemetry.addData("Heading target", this.intendedHeading);
+        telemetry.addData("Heading current", this.follower.pose().heading());
         telemetry.update();
     }
 
@@ -189,19 +239,26 @@ public class CompetitionTeleOp extends LinearOpMode {
 
     private void updateDrive() {
 
+        double current = this.follower.pose().heading();
+        double response = this.pedro.calculate(this.intendedHeading, current);
+
+        this.pedro.kP = HeadinCorrection.p;
+        this.pedro.kI = HeadinCorrection.i;
+        this.pedro.kD = HeadinCorrection.d;
+
         double forward =
                 -gamepad1.left_stick_y;
 
         double strafe =
                 -Math.pow(
                         gamepad1.left_stick_x,
-                        3
+                        1.0
                 );
 
         double turn =
                 -Math.pow(
-                        gamepad1.right_stick_x,
-                        3
+                        gamepad1.right_stick_x,// - response,
+                        1.0
                 );
 
         follower.manual(
@@ -249,6 +306,7 @@ public class CompetitionTeleOp extends LinearOpMode {
 
             blocker.openBlocker();
             intake.rapidFireMode();
+            transfer.rapidFireMode();
 
             return;
         }
@@ -258,14 +316,29 @@ public class CompetitionTeleOp extends LinearOpMode {
         if (intakeRequested) {
 
             intake.intakeMode();
+            transfer.intakeMode();
 
         } else if (reverseRequested) {
 
             intake.reverseMode();
+            transfer.reverseMode();
 
         } else {
 
             intake.offMode();
+            transfer.offMode();
+        }
+    }
+
+    private void updateFlower(
+            boolean flowerDownRequested
+    ) {
+
+        if (flowerDownRequested) {
+            flower.down();
+        }
+        else {
+            flower.up();
         }
     }
 
@@ -357,6 +430,9 @@ public class CompetitionTeleOp extends LinearOpMode {
                 Intake.RAPID_FIRE_POWER
         );
 
+        telemetry.addData("Heading target", this.intendedHeading);
+        telemetry.addData("Heading current", this.follower.pose().heading());
+
         addPowerLimitWarning();
 
         telemetry.update();
@@ -400,12 +476,21 @@ public class CompetitionTeleOp extends LinearOpMode {
             intake.update();
         }
 
+        if (transfer != null) {
+            transfer.offMode();
+            transfer.update();
+        }
+
         if (blocker != null) {
             blocker.closeBlocker();
         }
 
         if (shooter != null) {
             shooter.shooterOff();
+        }
+
+        if (flower != null) {
+            flower.up();
         }
 
         if (follower != null) {

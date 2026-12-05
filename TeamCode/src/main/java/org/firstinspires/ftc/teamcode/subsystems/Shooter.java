@@ -9,13 +9,13 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Configurable
 public class Shooter {
-    public static double SHOOT_RPM = 2500.0;
+    public static double SHOOT_RPM = 2275.0;
     public static double AT_SPEED_TOLERANCE_RPM = 50.0;
 
 
     public static double KF = 0.00025;
 
-    public static double KP = 0.005;
+    public static double KP = 0.008;
 
     public static double BOOST_THRESHOLD_RPM = 200.0;
 

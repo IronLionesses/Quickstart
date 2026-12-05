@@ -8,8 +8,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Intake {
 
     public static double INTAKE_POWER = 1.0;
-    public static double RAPID_FIRE_POWER = 0.5;
+    public static double RAPID_FIRE_POWER = 0.4;
     public static double REVERSE_POWER = -1.0;
+
 
     public enum Mode {
         OFF,
@@ -19,7 +20,6 @@ public class Intake {
     }
 
     private final DcMotor intakeMotor;
-    private final DcMotor intakeMotor1;
 
     private Mode mode = Mode.OFF;
     private double commandedPower = 0.0;
@@ -30,10 +30,8 @@ public class Intake {
 
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
-        intakeMotor1 = hardwareMap.get(DcMotor.class, "intakeMotor1");
 
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        intakeMotor1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Uncomment/adjust if the motors are mounted opposite each other
         // intakeMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -57,7 +55,6 @@ public class Intake {
 
         if (commandedPower != appliedPower) {
             intakeMotor.setPower(commandedPower);
-            intakeMotor1.setPower(commandedPower);
             appliedPower = commandedPower;
         }
     }

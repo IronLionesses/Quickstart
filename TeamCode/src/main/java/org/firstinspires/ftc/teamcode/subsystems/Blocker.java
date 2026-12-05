@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 @Configurable
 public class Blocker {
 
-    public static double BLOCKER_OPEN_POSITION = 0.2;
-    public static double BLOCKER_CLOSED_POSITION = 0.6;
+    public static double BLOCKER_OPEN_POSITION = 0.6;
+    public static double BLOCKER_CLOSED_POSITION = 0.4;
     private final Servo blockerServo;
 
     public Blocker(HardwareMap hardwareMap) {

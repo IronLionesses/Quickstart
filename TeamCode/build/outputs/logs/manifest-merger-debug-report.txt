@@ -17,6 +17,7 @@ MERGED from [com.bylazar:fullpanels:1.0.18] /Users/zchap/.gradle/caches/9.1.0/tr
 MERGED from [com.bylazar:panels:1.0.7] /Users/zchap/.gradle/caches/9.1.0/transforms/fe708367af7ea6d23243cbc42e6baa23/transformed/panels-1.0.7/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.appcompat:appcompat:1.2.0] /Users/zchap/.gradle/caches/9.1.0/transforms/f5d78fbfccb97c1e1fc940e375d0da0e/transformed/appcompat-1.2.0/AndroidManifest.xml:17:1-24:12
 MERGED from [com.bylazar:docs:1.0.9] /Users/zchap/.gradle/caches/9.1.0/transforms/32771619417600c2edcb2fba493f2717/transformed/docs-1.0.9/AndroidManifest.xml:2:1-7:12
+MERGED from [com.pedropathing.ivy:pedro:1.1.1] /Users/zchap/.gradle/caches/9.1.0/transforms/1a4b365b0e021071243d29de5f3d755a/transformed/pedro-1.1.1/AndroidManifest.xml:2:1-7:12
 MERGED from [com.pedropathing:tuning:1.0.1] /Users/zchap/.gradle/caches/9.1.0/transforms/81d6f7d486c6780c4b465ebbd7c79464/transformed/tuning-1.0.1/AndroidManifest.xml:2:1-7:12
 MERGED from [com.pedropathing:revhub:3.0.2] /Users/zchap/.gradle/caches/9.1.0/transforms/fec322acff2d39e604639d9d44f207bf/transformed/revhub-3.0.2/AndroidManifest.xml:2:1-7:12
 MERGED from [com.journeyapps:zxing-android-embedded:4.3.0] /Users/zchap/.gradle/caches/9.1.0/transforms/426c9d58e3babdc965e5ee1f7b49b81c/transformed/zxing-android-embedded-4.3.0/AndroidManifest.xml:17:1-56:12
@@ -136,6 +137,8 @@ MERGED from [androidx.appcompat:appcompat:1.2.0] /Users/zchap/.gradle/caches/9.1
 MERGED from [androidx.appcompat:appcompat:1.2.0] /Users/zchap/.gradle/caches/9.1.0/transforms/f5d78fbfccb97c1e1fc940e375d0da0e/transformed/appcompat-1.2.0/AndroidManifest.xml:20:5-22:41
 MERGED from [com.bylazar:docs:1.0.9] /Users/zchap/.gradle/caches/9.1.0/transforms/32771619417600c2edcb2fba493f2717/transformed/docs-1.0.9/AndroidManifest.xml:5:5-44
 MERGED from [com.bylazar:docs:1.0.9] /Users/zchap/.gradle/caches/9.1.0/transforms/32771619417600c2edcb2fba493f2717/transformed/docs-1.0.9/AndroidManifest.xml:5:5-44
+MERGED from [com.pedropathing.ivy:pedro:1.1.1] /Users/zchap/.gradle/caches/9.1.0/transforms/1a4b365b0e021071243d29de5f3d755a/transformed/pedro-1.1.1/AndroidManifest.xml:5:5-44
+MERGED from [com.pedropathing.ivy:pedro:1.1.1] /Users/zchap/.gradle/caches/9.1.0/transforms/1a4b365b0e021071243d29de5f3d755a/transformed/pedro-1.1.1/AndroidManifest.xml:5:5-44
 MERGED from [com.pedropathing:tuning:1.0.1] /Users/zchap/.gradle/caches/9.1.0/transforms/81d6f7d486c6780c4b465ebbd7c79464/transformed/tuning-1.0.1/AndroidManifest.xml:5:5-44
 MERGED from [com.pedropathing:tuning:1.0.1] /Users/zchap/.gradle/caches/9.1.0/transforms/81d6f7d486c6780c4b465ebbd7c79464/transformed/tuning-1.0.1/AndroidManifest.xml:5:5-44
 MERGED from [com.pedropathing:revhub:3.0.2] /Users/zchap/.gradle/caches/9.1.0/transforms/fec322acff2d39e604639d9d44f207bf/transformed/revhub-3.0.2/AndroidManifest.xml:5:5-44

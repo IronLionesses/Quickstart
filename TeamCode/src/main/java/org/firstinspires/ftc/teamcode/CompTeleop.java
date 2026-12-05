@@ -17,10 +17,10 @@ import java.util.List;
 
 @Configurable
 @TeleOp(
-        name = "1. Competition TeleOp",
+        name = "1. CompTeleOp",
         group = "TeleOp"
 )
-public class CompetitionTeleOp extends LinearOpMode {
+public class CompTeleop extends LinearOpMode {
 
     // =========================================================
     // SUBSYSTEMS
@@ -38,7 +38,7 @@ public class CompetitionTeleOp extends LinearOpMode {
     private boolean shooterEnabled = false;
 
     // =========================================================
-    // RUN OPMODE
+    // RUN OpMODE
     // =========================================================
 
     @Override
